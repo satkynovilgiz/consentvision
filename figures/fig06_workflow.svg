@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="516.96pt" height="189.36pt" viewBox="0 0 516.96 189.36" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-27T16:21:30.553230</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M -0 189.36 
+L 516.96 189.36 
+L 516.96 0 
+L -0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 12.96 110.88 
+L 93.6 110.88 
+Q 97.92 110.88 97.92 106.56 
+L 97.92 28.8 
+Q 97.92 24.48 93.6 24.48 
+L 12.96 24.48 
+Q 8.64 24.48 8.64 28.8 
+L 8.64 106.56 
+Q 8.64 110.88 12.96 110.88 
+z
+" clip-path="url(#p556b131f9c)" style="fill: #f1f5f9; stroke: #cbd5e1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 115.2 110.88 
+L 195.84 110.88 
+Q 200.16 110.88 200.16 106.56 
+L 200.16 28.8 
+Q 200.16 24.48 195.84 24.48 
+L 115.2 24.48 
+Q 110.88 24.48 110.88 28.8 
+L 110.88 106.56 
+Q 110.88 110.88 115.2 110.88 
+z
+" clip-path="url(#p556b131f9c)" style="fill: #f1f5f9; stroke: #cbd5e1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 99 67.68 
+Q 104.4 67.68 108.346556 67.68 
+" clip-path="url(#p556b131f9c)" style="fill: none; stroke: #475569; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 104.746556 65.88 
+L 108.346556 67.68 
+L 104.746556 69.48 
+z
+" clip-path="url(#p556b131f9c)" style="fill: #475569; stroke: #475569; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 217.44 110.88 
+L 298.08 110.88 
+Q 302.4 110.88 302.4 106.56 
+L 302.4 28.8 
+Q 302.4 24.48 298.08 24.48 
+L 217.44 24.48 
+Q 213.12 24.48 213.12 28.8 
+L 213.12 106.56 
+Q 213.12 110.88 217.44 110.88 
+z
+" clip-path="url(#p556b131f9c)" style="fill: #f1f5f9; stroke: #cbd5e1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 201.24 67.68 
+Q 206.64 67.68 210.586556 67.68 
+" clip-path="url(#p556b131f9c)" style="fill: none; stroke: #475569; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 206.986556 65.88 
+L 210.586556 67.68 
+L 206.986556 69.48 
+z
+" clip-path="url(#p556b131f9c)" style="fill: #475569; stroke: #475569; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 319.68 110.88 
+L 400.32 110.88 
+Q 404.64 110.88 404.64 106.56 
+L 404.64 28.8 
+Q 404.64 24.48 400.32 24.48 
+L 319.68 24.48 
+Q 315.36 24.48 315.36 28.8 
+L 315.36 106.56 
+Q 315.36 110.88 319.68 110.88 
+z
+" clip-path="url(#p556b131f9c)" style="fill: #f1f5f9; stroke: #cbd5e1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 303.48 67.68 
+Q 308.88 67.68 312.826556 67.68 
+" clip-path="url(#p556b131f9c)" style="fill: none; stroke: #475569; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 309.226556 65.88 
+L 312.826556 67.68 
+L 309.226556 69.48 
+z
+" clip-path="url(#p556b131f9c)" style="fill: #475569; stroke: #475569; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 421.92 110.88 
+L 502.56 110.88 
+Q 506.88 110.88 506.88 106.56 
+L 506.88 28.8 
+Q 506.88 24.48 502.56 24.48 
+L 421.92 24.48 
+Q 417.6 24.48 417.6 28.8 
+L 417.6 106.56 
+Q 417.6 110.88 421.92 110.88 
+z
+" clip-path="url(#p556b131f9c)" style="fill: #10243e; stroke: #10243e; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 405.72 67.68 
+Q 411.12 67.68 415.066556 67.68 
+" clip-path="url(#p556b131f9c)" style="fill: none; stroke: #475569; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 411.466556 65.88 
+L 415.066556 67.68 
+L 411.466556 69.48 
+z
+" clip-path="url(#p556b131f9c)" style="fill: #475569; stroke: #475569; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #10243e" x="15.12" y="43.805" transform="rotate(-0 15.12 43.805)">50 portraits</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7.4px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #172033" transform="translate(15.12 63.494474)">synthetic adults,</text>
+    <text style="font-size: 7.4px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #172033" transform="translate(15.12 76.346265)">held out from</text>
+    <text style="font-size: 7.4px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #172033" transform="translate(15.12 87.683946)">the pilot</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #10243e" x="117.36" y="43.805" transform="rotate(-0 117.36 43.805)">4 conditions</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7.4px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #172033" transform="translate(117.36 63.615302)">noise, PhotoGuard-</text>
+    <text style="font-size: 7.4px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #172033" transform="translate(117.36 75.581983)">style, EditShield-</text>
+    <text style="font-size: 7.4px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #172033" transform="translate(117.36 87.669493)">style, ConsentVision</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #10243e" x="219.6" y="43.805" transform="rotate(-0 219.6 43.805)">6 channels</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7.4px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #172033" transform="translate(219.6 63.563271)">none, JPEG, WebP,</text>
+    <text style="font-size: 7.4px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #172033" transform="translate(219.6 75.507983)">upload, screenshot,</text>
+    <text style="font-size: 7.4px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #172033" transform="translate(219.6 88.430306)">chain of three</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #10243e" x="321.84" y="43.805" transform="rotate(-0 321.84 43.805)">4 latent spaces</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7.4px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #172033" transform="translate(321.84 63.563271)">SD 1.x, SDXL,</text>
+    <text style="font-size: 7.4px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #172033" transform="translate(321.84 75.544405)">SD3, FLUX.1, plus</text>
+    <text style="font-size: 7.4px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #172033" transform="translate(321.84 88.395618)">one GAN edit</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="424.08" y="43.805" transform="rotate(-0 424.08 43.805)">Paired scores</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7.4px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #ffffff" transform="translate(424.08 63.465567)">protected against</text>
+    <text style="font-size: 7.4px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #ffffff" transform="translate(424.08 75.507983)">unprotected, same</text>
+    <text style="font-size: 7.4px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #ffffff" transform="translate(424.08 88.303696)">channel and model</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7.6px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #172033" x="8.64" y="132.48" transform="rotate(-0 8.64 132.48)">Fixed before the run: hypotheses, primary outcome, settings, split and tests (docs/protocol.md, committed after the pilot).</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7.6px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #172033" x="8.64" y="150.48" transform="rotate(-0 8.64 150.48)">Unit of analysis: the image. 95% bootstrap intervals, paired effect sizes, Wilcoxon tests with Holm correction.</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7.6px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #c2660a" x="8.64" y="168.48" transform="rotate(-0 8.64 168.48)">Not run: full diffusion edits, which need a GPU (notebooks/gpu_diffusion_editing.ipynb).</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p556b131f9c">
+   <rect x="2.88" y="2.88" width="511.2" height="183.6"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,7 +1,7 @@
 name: budget
 split: eval
 start: 0
-n: 10
+n: 8
 seed: 1
 channels: [none, chain2]
 decode_channels: [none, chain2]

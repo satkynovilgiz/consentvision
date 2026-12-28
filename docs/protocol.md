@@ -44,3 +44,6 @@ The image is the unit of analysis: spaces and channels are averaged within an im
 
 ## Known limits, stated in advance
 Encoding is one stage of an editor. No diffusion edit is run, because this machine has no GPU and cannot download full diffusion models. `notebooks/gpu_diffusion_editing.ipynb` holds the unexecuted follow-up. Channels are simulations, not measurements of a named platform.
+
+## Amendment 1 (27 December 2026, 4 of 50 main images processed, no outcome inspected)
+The machine is slower than planned (90 to 110 s per image). To keep the main sample at 50, the ablation and leave-one-out run was cut from 20 to 14 images and the budget run from 10 to 8. Hypotheses, outcomes and tests are unchanged.

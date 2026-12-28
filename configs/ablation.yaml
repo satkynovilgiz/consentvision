@@ -1,7 +1,7 @@
 name: ablation
 split: eval
 start: 0
-n: 20
+n: 14
 seed: 1
 channels: [none, upload, chain2]
 decode_channels: [upload, chain2]
