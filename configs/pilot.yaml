@@ -1,0 +1,13 @@
+name: pilot
+split: dev
+n: 12
+channels: [none, upload, screenshot, chain2]
+decode_channels: [none, upload, chain2]
+conditions:
+  noise: {method: noise}
+  photoguard: {method: photoguard}
+  editshield: {method: editshield}
+  cv_mask05: {method: consentvision, mask_floor: 0.5}
+  cv_nomask: {method: consentvision, mask: false}
+  cv_mask05_smooth1: {method: consentvision, mask_floor: 0.5, smooth: 1.0}
+  cv_nomask_smooth1: {method: consentvision, mask: false, smooth: 1.0}

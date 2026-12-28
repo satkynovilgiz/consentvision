@@ -1,0 +1,13 @@
+numpy
+torch
+torchvision
+pillow
+opencv-contrib-python-headless
+scikit-image
+scipy
+pandas
+pyyaml
+lpips
+matplotlib
+gradio
+pytest

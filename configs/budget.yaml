@@ -1,0 +1,16 @@
+name: budget
+split: eval
+start: 0
+n: 10
+seed: 1
+channels: [none, chain2]
+decode_channels: [none, chain2]
+conditions:
+  photoguard_e4: {method: photoguard, eps255: 4}
+  editshield_e4: {method: editshield, eps255: 4}
+  consentvision_e4: {method: consentvision, eps255: 4}
+  noise_e4: {method: noise, eps255: 4}
+  photoguard_e16: {method: photoguard, eps255: 16}
+  editshield_e16: {method: editshield, eps255: 16}
+  consentvision_e16: {method: consentvision, eps255: 16}
+  noise_e16: {method: noise, eps255: 16}
