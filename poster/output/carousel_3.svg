@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080px" height="1350px" viewBox="0 0 1080 1350" font-family="Inter, Arial, Helvetica, sans-serif">
+<rect x="0.00" y="0.00" width="1080.00" height="1350.00" rx="0" fill="#F8FAFC"/>
+<text font-size="26" fill="#2563EB" font-weight="700" text-anchor="start"><tspan x="84.00" y="1282.96">ConsentVision</tspan></text>
+<text font-size="26" fill="#475569" font-weight="400" text-anchor="end"><tspan x="996.00" y="1282.96">3 / 6</tspan></text>
+<text font-size="66" fill="#10243E" font-weight="700" text-anchor="start"><tspan x="84.00" y="173.36">Practice for the journey</tspan></text>
+<text font-size="36" fill="#172033" font-weight="400" text-anchor="start"><tspan x="84.00" y="234.46">ConsentVision adds a small change to the photo and</tspan><tspan x="84.00" y="284.14">tests it, 40 times, against simulated sharing.</tspan></text>
+<rect x="84.00" y="339.26" width="10.00" height="128.00" rx="0" fill="#2563EB"/>
+<text font-size="42" fill="#2563EB" font-weight="700" text-anchor="start"><tspan x="122.00" y="387.58">1 Change</tspan></text>
+<text font-size="34" fill="#172033" font-weight="400" text-anchor="start"><tspan x="122.00" y="439.90">At most 8 of 255 levels per pixel, less on smooth skin</tspan></text>
+<rect x="84.00" y="501.26" width="10.00" height="128.00" rx="0" fill="#0D9488"/>
+<text font-size="42" fill="#0D9488" font-weight="700" text-anchor="start"><tspan x="122.00" y="549.58">2 Simulate</tspan></text>
+<text font-size="34" fill="#172033" font-weight="400" text-anchor="start"><tspan x="122.00" y="601.90">Resize and JPEG, once or twice</tspan></text>
+<rect x="84.00" y="663.26" width="10.00" height="128.00" rx="0" fill="#10243E"/>
+<text font-size="42" fill="#10243E" font-weight="700" text-anchor="start"><tspan x="122.00" y="711.58">3 Look through the model's eyes</tspan></text>
+<text font-size="34" fill="#172033" font-weight="400" text-anchor="start"><tspan x="122.00" y="763.90">SD 1.x, SDXL, SD3 or FLUX.1 encoder</tspan></text>
+<rect x="84.00" y="825.26" width="10.00" height="128.00" rx="0" fill="#2563EB"/>
+<text font-size="42" fill="#2563EB" font-weight="700" text-anchor="start"><tspan x="122.00" y="873.58">4 Adjust</tspan></text>
+<text font-size="34" fill="#172033" font-weight="400" text-anchor="start"><tspan x="122.00" y="925.90">Keep what still disturbs the encoding</tspan></text>
+<text font-size="34" fill="#475569" font-weight="400" text-anchor="start"><tspan x="84.00" y="1033.90">Runs on a laptop-class CPU. Nothing leaves the</tspan><tspan x="84.00" y="1078.78">computer.</tspan></text>
+</svg>

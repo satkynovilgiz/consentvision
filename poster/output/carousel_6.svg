@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080px" height="1350px" viewBox="0 0 1080 1350" font-family="Inter, Arial, Helvetica, sans-serif">
+<rect x="0.00" y="0.00" width="1080.00" height="1350.00" rx="0" fill="#10243E"/>
+<text font-size="26" fill="#9FC3FF" font-weight="700" text-anchor="start"><tspan x="84.00" y="1282.96">ConsentVision</tspan></text>
+<text font-size="26" fill="#9FB3CC" font-weight="400" text-anchor="end"><tspan x="996.00" y="1282.96">6 / 6</tspan></text>
+<text font-size="76" fill="#FFFFFF" font-weight="700" text-anchor="start"><tspan x="84.00" y="222.96">A protected photo is</tspan><tspan x="84.00" y="308.84">harder to use after it</tspan><tspan x="84.00" y="394.72">spreads. It is not safe.</tspan></text>
+<text font-size="40" fill="#C9D8EC" font-weight="400" text-anchor="start"><tspan x="84.00" y="490.04">Next: tests with full diffusion editors, real</tspan><tspan x="84.00" y="545.24">platforms and consenting participants.</tspan></text>
+<text font-size="44" fill="#9FC3FF" font-weight="700" text-anchor="start"><tspan x="84.00" y="664.28">Ilgiz Satkynov</tspan></text>
+<text font-size="34" fill="#FFFFFF" font-weight="400" text-anchor="start"><tspan x="84.00" y="716.76">Independent Computer Vision Researcher</tspan><tspan x="84.00" y="764.36">Apart Research Community Member</tspan><tspan x="84.00" y="811.96">AI Safety &amp; Digital Privacy</tspan><tspan x="84.00" y="859.56">github.com/satkynovilgiz</tspan></text>
+<text font-size="28" fill="#9FB3CC" font-weight="400" text-anchor="start"><tspan x="84.00" y="941.40">Encoder-stage test on synthetic portraits. Not peer reviewed. An AI</tspan><tspan x="84.00" y="980.60">assistant helped with code, analysis and drafting. This research was</tspan><tspan x="84.00" y="1019.80">conducted independently by Ilgiz Satkynov, a member of the Apart</tspan><tspan x="84.00" y="1059.00">Research community. Community membership does not imply</tspan><tspan x="84.00" y="1098.20">institutional sponsorship or endorsement.</tspan></text>
+</svg>

@@ -1,0 +1,13 @@
+name: repro
+split: eval
+start: 0
+n: 2
+seed: 1
+channels: [none, jpeg75, webp75, upload, screenshot, chain2]
+decode_channels: [none, upload, chain2]
+gan_channels: [none, chain2]
+conditions:
+  noise: {method: noise}
+  photoguard: {method: photoguard}
+  editshield: {method: editshield}
+  consentvision: {method: consentvision}

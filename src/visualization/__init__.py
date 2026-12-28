@@ -18,12 +18,12 @@ def style(base=9):
         "xtick.labelsize": base - 1.5, "ytick.labelsize": base - 1.5, "axes.titlelocation": "left",
         "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": GREY, "axes.linewidth": 0.8,
         "xtick.color": GREY, "ytick.color": GREY, "text.color": INK, "axes.labelcolor": INK, "axes.titlecolor": INK,
-        "legend.frameon": False, "svg.fonttype": "none", "pdf.fonttype": 42, "savefig.dpi": 400,
+        "legend.frameon": False, "svg.fonttype": "none", "pdf.fonttype": 3, "savefig.dpi": 300,
         "savefig.bbox": "tight", "savefig.pad_inches": 0.04, "axes.axisbelow": True, "grid.color": "#E2E8F0", "grid.linewidth": 0.7})
 
 
 def export(fig, name):
     FIG.mkdir(exist_ok=True)
     for ext in ("png", "svg", "pdf"):
-        fig.savefig(FIG / f"{name}.{ext}")
+        fig.savefig(FIG / f"{name}.{ext}", dpi=300 if ext == "png" else 230)
     plt.close(fig)

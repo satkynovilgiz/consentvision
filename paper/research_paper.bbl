@@ -1,0 +1,383 @@
+\begin{thebibliography}{51}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ahn et~al.(2025)Ahn, Yoo, Ahn, Kim, and Nam]{ahn2025fastprotect}
+N.~Ahn, K.~Yoo, W.~Ahn, D.~Kim, and S.-H. Nam.
+\newblock Nearly zero-cost protection against mimicry by personalized diffusion
+  models.
+\newblock In \emph{CVPR}, pages 28801--28810, 2025.
+\newblock URL \url{https://doi.org/10.1109/cvpr52734.2025.02682}.
+
+\bibitem[Aneja et~al.(2022)Aneja, Markhasin, and Nießner]{aneja2022tafim}
+S.~Aneja, L.~Markhasin, and M.~Nießner.
+\newblock {TAFIM}: Targeted adversarial attacks against facial image
+  manipulations.
+\newblock In \emph{ECCV}, pages 58--75, 2022.
+\newblock URL \url{https://doi.org/10.1007/978-3-031-19781-9_4}.
+
+\bibitem[Athalye et~al.(2018)Athalye, Engstrom, Ilyas, and Kwok]{athalye2018}
+A.~Athalye, L.~Engstrom, A.~Ilyas, and K.~Kwok.
+\newblock Synthesizing robust adversarial examples.
+\newblock In \emph{ICML}, 2018.
+\newblock URL \url{https://arxiv.org/abs/1707.07397}.
+
+\bibitem[Baek et~al.(2026)Baek, Seo, yun Kim, Park, and Kim]{baek2026benchmark}
+J.~Baek, W.~Seo, J.~yun Kim, S.~Park, and H.~Kim.
+\newblock Proactive defense benchmark against deepfake generation.
+\newblock In \emph{ICML}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.27253}.
+
+\bibitem[Bala et~al.(2025)Bala, Chowdhury, Jaiswal, and
+  Roheda]{bala2025dctshield}
+A.~Bala, R.~Chowdhury, R.~Jaiswal, and S.~Roheda.
+\newblock {DCT}-shield: A robust frequency domain defense against malicious
+  image editing.
+\newblock In \emph{ICCV}, pages 18876--18884, 2025.
+\newblock URL \url{https://doi.org/10.1109/iccv51701.2025.01754}.
+
+\bibitem[Bohan()]{taesd}
+O.~B. Bohan.
+\newblock {TAESD}: Tiny autoencoder for {Stable Diffusion}.
+\newblock GitHub repository.
+\newblock URL \url{https://github.com/madebyollin/taesd}.
+\newblock MIT license. Accessed 27 December 2026.
+
+\bibitem[{bryandlee}()]{animegan2}
+{bryandlee}.
+\newblock {PyTorch} implementation of {AnimeGANv2}.
+\newblock GitHub repository.
+\newblock URL \url{https://github.com/bryandlee/animegan2-pytorch}.
+\newblock MIT license. Accessed 27 December 2026.
+
+\bibitem[Cao et~al.(2023)Cao, Li, Wang, Jia, Li, and Chen]{cao2023impress}
+B.~Cao, C.~Li, T.~Wang, J.~Jia, B.~Li, and J.~Chen.
+\newblock {IMPRESS}: Evaluating the resilience of imperceptible perturbations
+  against unauthorized data usage in diffusion-based generative {AI}.
+\newblock In \emph{NeurIPS}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2310.19248}.
+
+\bibitem[Chen et~al.(2020)Chen, Liu, and Chen]{chen2020animegan}
+J.~Chen, G.~Liu, and X.~Chen.
+\newblock {AnimeGAN}: A novel lightweight {GAN} for photo animation.
+\newblock In \emph{ISICA}, pages 242--256, 2020.
+\newblock URL \url{https://doi.org/10.1007/978-981-15-5577-0_18}.
+
+\bibitem[Chen et~al.(2024)Chen, Jin, Liu, Chen, Wang, and
+  Sun]{chen2024editshield}
+R.~Chen, H.~Jin, Y.~Liu, J.~Chen, H.~Wang, and L.~Sun.
+\newblock {EditShield}: Protecting unauthorized image editing
+  by instruction-guided diffusion models.
+\newblock In \emph{ECCV}, pages 126--142, 2024.
+\newblock URL \url{https://doi.org/10.1007/978-3-031-73036-8_8}.
+
+\bibitem[Cherepanova et~al.(2021)Cherepanova, Goldblum, Foley, Duan, Dickerson,
+  Taylor, and Goldstein]{cherepanova2021lowkey}
+V.~Cherepanova, M.~Goldblum, H.~Foley, S.~Duan, J.~Dickerson, G.~Taylor, and
+  T.~Goldstein.
+\newblock {LowKey}: Leveraging adversarial attacks to protect social media
+  users from facial recognition.
+\newblock In \emph{ICLR}, 2021.
+\newblock URL \url{https://arxiv.org/abs/2101.07922}.
+
+\bibitem[Choi et~al.(2025)Choi, Lee, Jeong, Xie, Shin, and
+  Lee]{choi2025diffusionguard}
+J.~S. Choi, K.~Lee, J.~Jeong, S.~Xie, J.~Shin, and K.~Lee.
+\newblock {DiffusionGuard}: A robust defense against malicious diffusion-based
+  image editing.
+\newblock In \emph{ICLR}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2410.05694}.
+
+\bibitem[{Coalition for Content Provenance and Authenticity}(2025)]{c2pa}
+{Coalition for Content Provenance and Authenticity}.
+\newblock Content credentials: {C2PA} technical specification, version 2.2,
+  2025.
+\newblock URL
+  \url{https://c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html}.
+
+\bibitem[{Faker contributors}()]{fakerportraits}
+{Faker contributors}.
+\newblock Faker assets for person portraits.
+\newblock GitHub repository.
+\newblock URL \url{https://github.com/faker-js/assets-person-portrait}.
+\newblock AI-generated portraits, CC0 1.0. Accessed 27 December 2026.
+
+\bibitem[Fardin et~al.(2026)Fardin, Alam, Fahim, and
+  Mahfuz]{fardin2026metacloakjpeg}
+T.~R. Fardin, S.~M.~Z. Alam, M.~H. Fahim, and M.~F. Mahfuz.
+\newblock {MetaCloak}-{JPEG}: {JPEG}-robust adversarial perturbation for
+  preventing unauthorized {DreamBooth}-based deepfake generation.
+\newblock \emph{arXiv preprint arXiv:2604.18537}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2604.18537}.
+
+\bibitem[Guo et~al.(2026)Guo, Lin, Qian, Liu, Arandjelović, Dong, and
+  Lau]{guo2026srim}
+Z.~Guo, Y.~Lin, Y.~Qian, D.~Liu, O.~Arandjelović, J.~Dong, and C.~P. Lau.
+\newblock Protective perturbations must survive the resize: Scale-robust image
+  immunization against malicious editing.
+\newblock \emph{arXiv preprint arXiv:2610.07464}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.07464}.
+
+\bibitem[Huang et~al.(2021)Huang, Ma, Erfani, Bailey, and
+  Wang]{huang2021unlearnable}
+H.~Huang, X.~Ma, S.~M. Erfani, J.~Bailey, and Y.~Wang.
+\newblock Unlearnable examples: Making personal data unexploitable.
+\newblock In \emph{ICLR}, 2021.
+\newblock URL \url{https://arxiv.org/abs/2101.04898}.
+
+\bibitem[Huang et~al.(2022)Huang, Wang, Chen, Zhang, Li, Tang, Chu, Chen, Lin,
+  and Ma]{huang2022cmua}
+H.~Huang, Y.~Wang, Z.~Chen, Y.~Zhang, Y.~Li, Z.~Tang, W.~Chu, J.~Chen, W.~Lin,
+  and K.-K. Ma.
+\newblock {CMUA}-watermark: A cross-model universal adversarial watermark for
+  combating deepfakes.
+\newblock In \emph{AAAI}, pages 989--997, 2022.
+\newblock URL \url{https://doi.org/10.1609/aaai.v36i1.19982}.
+
+\bibitem[Hönig et~al.(2025)Hönig, Rando, Carlini, and Tramèr]{honig2025}
+R.~Hönig, J.~Rando, N.~Carlini, and F.~Tramèr.
+\newblock Adversarial perturbations cannot reliably protect artists from
+  generative {AI}.
+\newblock In \emph{ICLR}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2406.12027}.
+
+\bibitem[Jeong et~al.(2025)Jeong, In, Kim, Shin, Jeong, Yoon, Chung, and
+  Kim]{jeong2025faceshield}
+J.~Jeong, S.~In, S.~Kim, H.~Shin, J.~Jeong, S.~H. Yoon, J.~Chung, and S.~Kim.
+\newblock {FaceShield}: Defending facial image against deepfake threats.
+\newblock In \emph{ICCV}, pages 10364--10374, 2025.
+\newblock URL \url{https://doi.org/10.1109/iccv51701.2025.00965}.
+
+\bibitem[Kim et~al.(2025)Kim, Nam, Kim, Kim, and Jeong]{kim2025blurguard}
+J.~Kim, Y.~Nam, M.~Kim, S.~Kim, and J.~Jeong.
+\newblock {BlurGuard}: A simple approach for robustifying image protection
+  against {AI}-powered editing.
+\newblock In \emph{NeurIPS}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2511.00143}.
+
+\bibitem[Le et~al.(2023)Le, Phung, Nguyen, Dao, Tran, and Tran]{le2023antidb}
+T.~V. Le, H.~Phung, T.~H. Nguyen, Q.~Dao, N.~N. Tran, and A.~Tran.
+\newblock Anti-{DreamBooth}: Protecting users from personalized text-to-image
+  synthesis.
+\newblock In \emph{ICCV}, pages 2116--2127, 2023.
+\newblock URL \url{https://doi.org/10.1109/iccv51070.2023.00202}.
+
+\bibitem[Lee et~al.(2026)Lee, Song, Kang, and Son]{lee2026rethinking}
+C.~Lee, Y.~Song, Y.~Kang, and J.~Son.
+\newblock Rethinking image immunization for transferable and
+  purification-robust protection.
+\newblock \emph{arXiv preprint arXiv:2612.15036}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2612.15036}.
+
+\bibitem[Li et~al.(2024{\natexlab{a}})Li, Mo, Li, and Wang]{li2024pid}
+A.~Li, Y.~Mo, M.~Li, and Y.~Wang.
+\newblock {PID}: Prompt-independent data protection against latent diffusion
+  models.
+\newblock In \emph{ICML}, 2024{\natexlab{a}}.
+\newblock URL \url{https://arxiv.org/abs/2406.15305}.
+
+\bibitem[Li et~al.(2024{\natexlab{b}})Li, Yang, Zhang, and Zhang]{li2024prime}
+G.~Li, S.~Yang, J.~Zhang, and T.~Zhang.
+\newblock {PRIME}: Protect your videos from malicious editing.
+\newblock \emph{arXiv preprint arXiv:2402.01239}, 2024{\natexlab{b}}.
+\newblock URL \url{https://arxiv.org/abs/2402.01239}.
+
+\bibitem[Liang and Wu(2023)]{liang2023mist}
+C.~Liang and X.~Wu.
+\newblock Mist: Towards improved adversarial examples for diffusion models.
+\newblock \emph{arXiv preprint arXiv:2305.12683}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2305.12683}.
+
+\bibitem[Liu et~al.(2024)Liu, Fan, Dai, Chen, Zhou, and Sun]{liu2024metacloak}
+Y.~Liu, C.~Fan, Y.~Dai, X.~Chen, P.~Zhou, and L.~Sun.
+\newblock {MetaCloak}: Preventing unauthorized subject-driven text-to-image
+  diffusion-based synthesis via meta-learning.
+\newblock In \emph{CVPR}, pages 24219--24228, 2024.
+\newblock URL \url{https://doi.org/10.1109/cvpr52733.2024.02286}.
+
+\bibitem[Madry et~al.(2018)Madry, Makelov, Schmidt, Tsipras, and
+  Vladu]{madry2018}
+A.~Madry, A.~Makelov, L.~Schmidt, D.~Tsipras, and A.~Vladu.
+\newblock Towards deep learning models resistant to adversarial attacks.
+\newblock In \emph{ICLR}, 2018.
+\newblock URL \url{https://arxiv.org/abs/1706.06083}.
+
+\bibitem[Nasery et~al.(2026)Nasery, Kumar, Hsieh, and Oh]{nasery2026mirage}
+A.~Nasery, R.~Kumar, C.-J. Hsieh, and S.~Oh.
+\newblock {MIRAGE}: Raising the cost of malicious image editing via false
+  moderation.
+\newblock \emph{arXiv preprint arXiv:2606.26199}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2606.26199}.
+
+\bibitem[Ozden et~al.(2026)Ozden, Kara, Akcin, Zaman, Srivastava, Chinchali,
+  and Rehg]{ozden2026diffvax}
+T.~C. Ozden, O.~Kara, O.~Akcin, K.~Zaman, S.~Srivastava, S.~P. Chinchali, and
+  J.~M. Rehg.
+\newblock {DiffVax}: Optimization-free image immunization against
+  diffusion-based editing.
+\newblock In \emph{ICLR}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2411.17957}.
+
+\bibitem[Pleimling et~al.(2026)Pleimling, Abdullah, Balde, Gao, Mondal,
+  Jadliwala, and Viswanath]{pleimling2026}
+X.~Pleimling, S.~M. Abdullah, G.~Balde, P.~Gao, M.~Mondal, M.~Jadliwala, and
+  B.~Viswanath.
+\newblock Off-the-shelf image-to-image models are all you need to defeat image
+  protection schemes.
+\newblock In \emph{IEEE Conference on Secure and Trustworthy Machine Learning
+  (SaTML)}, pages 780--805, 2026.
+\newblock URL \url{https://doi.org/10.1109/satml68715.2026.00050}.
+
+\bibitem[Qu et~al.(2024)Qu, Xi, Lu, Luo, Wang, and Li]{qu2024dfrap}
+Z.~Qu, Z.~Xi, W.~Lu, X.~Luo, Q.~Wang, and B.~Li.
+\newblock {DF}-{RAP}: A robust adversarial perturbation for defending against
+  deepfakes in real-world social network scenarios.
+\newblock \emph{IEEE Transactions on Information Forensics and Security},
+  19:\penalty0 3943--3957, 2024.
+\newblock URL \url{https://doi.org/10.1109/tifs.2024.3372803}.
+
+\bibitem[Rombach et~al.(2022)Rombach, Blattmann, Lorenz, Esser, and
+  Ommer]{rombach2022}
+R.~Rombach, A.~Blattmann, D.~Lorenz, P.~Esser, and B.~Ommer.
+\newblock High-resolution image synthesis with latent diffusion models.
+\newblock In \emph{CVPR}, pages 10674--10685, 2022.
+\newblock URL \url{https://doi.org/10.1109/cvpr52688.2022.01042}.
+
+\bibitem[Ruiz et~al.(2020)Ruiz, Bargal, and Sclaroff]{ruiz2020}
+N.~Ruiz, S.~A. Bargal, and S.~Sclaroff.
+\newblock Disrupting deepfakes: Adversarial attacks against conditional image
+  translation networks and facial manipulation systems.
+\newblock In \emph{ECCV Workshops}, pages 236--251, 2020.
+\newblock URL \url{https://doi.org/10.1007/978-3-030-66823-5_14}.
+
+\bibitem[Salman et~al.(2023)Salman, Khaddaj, Leclerc, Ilyas, and
+  Madry]{salman2023photoguard}
+H.~Salman, A.~Khaddaj, G.~Leclerc, A.~Ilyas, and A.~Madry.
+\newblock Raising the cost of malicious {AI}-powered image editing.
+\newblock In \emph{ICML}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2302.06588}.
+
+\bibitem[Sandoval-Segura et~al.(2023)Sandoval-Segura, Geiping, and
+  Goldstein]{sandoval2023jpeg}
+P.~Sandoval-Segura, J.~Geiping, and T.~Goldstein.
+\newblock {JPEG} compressed images can bypass protections against {AI} editing.
+\newblock \emph{arXiv preprint arXiv:2304.02234}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2304.02234}.
+
+\bibitem[Shan et~al.(2020)Shan, Wenger, Zhang, Li, Zheng, and
+  Zhao]{shan2020fawkes}
+S.~Shan, E.~Wenger, J.~Zhang, H.~Li, H.~Zheng, and B.~Y. Zhao.
+\newblock Fawkes: Protecting privacy against unauthorized deep learning models.
+\newblock In \emph{USENIX Security}, 2020.
+\newblock URL \url{https://arxiv.org/abs/2002.08327}.
+
+\bibitem[Shan et~al.(2023)Shan, Cryan, Wenger, Zheng, Hanocka, and
+  Zhao]{shan2023glaze}
+S.~Shan, J.~Cryan, E.~Wenger, H.~Zheng, R.~Hanocka, and B.~Y. Zhao.
+\newblock Glaze: Protecting artists from style mimicry by text-to-image models.
+\newblock In \emph{USENIX Security}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2302.04222}.
+
+\bibitem[Shim and Yoon(2025)]{shim2025leat}
+J.~Shim and H.~Yoon.
+\newblock {LEAT}: Towards robust deepfake disruption in real-world scenarios
+  via latent ensemble attack.
+\newblock \emph{Expert Systems with Applications}, 279:\penalty0 127417, 2025.
+\newblock URL \url{https://doi.org/10.1016/j.eswa.2025.127417}.
+
+\bibitem[Sun et~al.(2026)Sun, Yao, Wu, Lan, Cui, Zhao, Shi, Yang, and
+  Mao]{sun2026transform}
+R.-Q. Sun, X.~Yao, Z.~Wu, T.~Lan, C.-H. Cui, H.-Y. Zhao, J.-L. Shi, C.~Yang,
+  and X.-L. Mao.
+\newblock Do protective perturbations really protect portrait privacy under
+  real-world image transformations?
+\newblock In \emph{ACM MM}, pages 9245--9254, 2026.
+\newblock URL \url{https://doi.org/10.1145/3767308.3836342}.
+
+\bibitem[Umbach et~al.(2024)Umbach, Henry, Beard, and Berryessa]{umbach2024}
+R.~Umbach, N.~Henry, G.~F. Beard, and C.~M. Berryessa.
+\newblock Non-consensual synthetic intimate imagery: Prevalence, attitudes, and
+  knowledge in 10 countries.
+\newblock In \emph{CHI}, pages 1--20, 2024.
+\newblock URL \url{https://doi.org/10.1145/3613904.3642382}.
+
+\bibitem[Wang et~al.(2024)Wang, Tan, Wei, Wu, and Huang]{wang2024simac}
+F.~Wang, Z.~Tan, T.~Wei, Y.~Wu, and Q.~Huang.
+\newblock {SimAC}: A simple anti-customization method for protecting face
+  privacy against text-to-image synthesis of diffusion models.
+\newblock In \emph{CVPR}, pages 12047--12056, 2024.
+\newblock URL \url{https://doi.org/10.1109/cvpr52733.2024.01145}.
+
+\bibitem[Wang et~al.(2025)Wang, Zhang, Bai, Zhao, Liu, and
+  Tu]{wang2025facelock}
+H.~Wang, Y.~Zhang, R.~Bai, Y.~Zhao, S.~Liu, and Z.~Tu.
+\newblock Edit away and my face will not stay: Personal biometric defense
+  against malicious generative editing.
+\newblock In \emph{CVPR}, pages 23806--23816, 2025.
+\newblock URL \url{https://doi.org/10.1109/cvpr52734.2025.02217}.
+
+\bibitem[Wang et~al.(2022)Wang, Huang, Chen, Liu, Chen, and
+  Wang]{wang2022antiforgery}
+R.~Wang, Z.~Huang, Z.~Chen, L.~Liu, J.~Chen, and L.~Wang.
+\newblock Anti-forgery: Towards a stealthy and robust {DeepFake} disruption
+  attack via adversarial perceptual-aware perturbations.
+\newblock In \emph{IJCAI}, pages 761--767, 2022.
+\newblock URL \url{https://doi.org/10.24963/ijcai.2022/107}.
+
+\bibitem[Wang et~al.(2004)Wang, Bovik, Sheikh, and Simoncelli]{wang2004ssim}
+Z.~Wang, A.~Bovik, H.~Sheikh, and E.~Simoncelli.
+\newblock Image quality assessment: from error visibility to structural
+  similarity.
+\newblock \emph{IEEE Transactions on Image Processing}, 13\penalty0
+  (4):\penalty0 600--612, 2004.
+\newblock URL \url{https://doi.org/10.1109/tip.2003.819861}.
+
+\bibitem[Xue and Chen(2024)]{xue2024pixel}
+H.~Xue and Y.~Chen.
+\newblock Pixel is a barrier: Diffusion models are more adversarially robust
+  than we think.
+\newblock \emph{arXiv preprint arXiv:2404.13320}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2404.13320}.
+
+\bibitem[Xue et~al.(2024)Xue, Liang, Wu, and Chen]{xue2024sds}
+H.~Xue, C.~Liang, X.~Wu, and Y.~Chen.
+\newblock Toward effective protection against diffusion based mimicry through
+  score distillation.
+\newblock In \emph{ICLR}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2311.12832}.
+
+\bibitem[Yao et~al.(2025)Yao, Li, Sun, Qiu, and Chen]{yao2025eolt}
+H.~Yao, L.~Li, K.~Sun, J.~Qiu, and H.~Chen.
+\newblock Towards robust protective perturbation against {DeepFake} face
+  swapping.
+\newblock \emph{arXiv preprint arXiv:2512.07228}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2512.07228}.
+
+\bibitem[Zhang et~al.(2018)Zhang, Isola, Efros, Shechtman, and
+  Wang]{zhang2018lpips}
+R.~Zhang, P.~Isola, A.~A. Efros, E.~Shechtman, and O.~Wang.
+\newblock The unreasonable effectiveness of deep features as a perceptual
+  metric.
+\newblock In \emph{CVPR}, pages 586--595, 2018.
+\newblock URL \url{https://doi.org/10.1109/cvpr.2018.00068}.
+
+\bibitem[Zhao et~al.(2024)Zhao, Duan, Xu, Wang, Zhang, Du, Guo, and
+  Hu]{zhao2024can}
+Z.~Zhao, J.~Duan, K.~Xu, C.~Wang, R.~Zhang, Z.~Du, Q.~Guo, and X.~Hu.
+\newblock Can protective perturbation safeguard personal data from being
+  exploited by {Stable Diffusion}?
+\newblock In \emph{CVPR}, pages 24398--24407, 2024.
+\newblock URL \url{https://doi.org/10.1109/cvpr52733.2024.02303}.
+
+\bibitem[Zhong et~al.(2021)Zhong, Deng, Hu, Zhao, Li, and Wen]{zhong2021sface}
+Y.~Zhong, W.~Deng, J.~Hu, D.~Zhao, X.~Li, and D.~Wen.
+\newblock {SFace}: Sigmoid-constrained hypersphere loss for robust face
+  recognition.
+\newblock \emph{IEEE Transactions on Image Processing}, 30:\penalty0
+  2587--2598, 2021.
+\newblock URL \url{https://doi.org/10.1109/tip.2020.3048632}.
+
+\end{thebibliography}

@@ -1,0 +1,62 @@
+\newcommand{\tabquality}{\begin{tabular}{@{}lcccc@{}}\toprule
+Condition & PSNR (dB) $\uparrow$ & SSIM $\uparrow$ & LPIPS $\downarrow$ & Face sim. $\uparrow$\\\midrule
+Random noise & 30.1 $\pm$ 0.1 & 0.766 $\pm$ 0.063 & 0.093 $\pm$ 0.046 & 0.967 $\pm$ 0.021\\
+PhotoGuard-style & 32.5 $\pm$ 0.4 & 0.879 $\pm$ 0.027 & 0.074 $\pm$ 0.031 & 0.947 $\pm$ 0.031\\
+EditShield-style & 32.3 $\pm$ 0.3 & 0.868 $\pm$ 0.036 & 0.117 $\pm$ 0.049 & 0.907 $\pm$ 0.039\\
+ConsentVision & 33.2 $\pm$ 0.6 & 0.910 $\pm$ 0.020 & 0.089 $\pm$ 0.032 & 0.919 $\pm$ 0.032\\\bottomrule\end{tabular}}
+\newcommand{\tabmain}{\begin{tabular}{@{}lccccc@{}}\toprule
+ & \multicolumn{3}{c}{Round-trip LPIPS $\uparrow$ after} & Primary outcome & Kept after\\\cmidrule(lr){2-4}
+Condition & no sharing & upload & full chain & mean [95\% CI] & full chain\\\midrule
+Random noise & 0.125 & 0.047 & 0.037 & 0.042 [0.038, 0.047] & 30\%\\
+PhotoGuard-style & 0.138 & 0.046 & 0.040 & 0.043 [0.040, 0.046] & 29\%\\
+EditShield-style & 0.140 & 0.117 & 0.103 & 0.110 [0.100, 0.119] & 74\%\\
+ConsentVision & 0.114 & 0.105 & 0.090 & 0.097 [0.091, 0.104] & 79\%\\\bottomrule\end{tabular}}
+\newcommand{\tabtests}{\begin{tabular}{@{}llccccl@{}}\toprule
+ & Paired comparison & $n$ & Difference [95\% CI] & $d_z$ & $p$ (Holm) & Outcome\\\midrule
+H1 & ConsentVision $-$ PhotoGuard-style, primary & 50 & $+0.055$ [$+0.050$, $+0.059$] & 3.27 & $8.9\times10^{-15}$ & supported\\
+H2 & ConsentVision $-$ EditShield-style, primary & 50 & $-0.012$ [$-0.018$, $-0.007$] & -0.62 & $3.6\times10^{-4}$ & differs; baseline stronger\\
+H3 & ConsentVision $-$ EditShield-style, input LPIPS & 50 & $-0.028$ [$-0.034$, $-0.021$] & -1.18 & $9.7\times10^{-13}$ & supported\\
+H4 & Held-out space: ConsentVision $-$ PhotoGuard-style & 14 & $+0.041$ [$+0.034$, $+0.048$] & 2.88 & $3.6\times10^{-4}$ & supported\\
+H4 & Held-out space: ConsentVision $-$ EditShield-style & 14 & $-0.015$ [$-0.024$, $-0.006$] & -0.83 & 0.017 & \textbf{refuted}; baseline stronger\\\bottomrule\end{tabular}}
+\newcommand{\tabablation}{\begin{tabular}{@{}lccc@{}}\toprule
+Variant & Primary $\uparrow$ & Change from full [95\% CI] & Input LPIPS $\downarrow$\\\midrule
+Full method & 0.096 & -- & 0.086\\
+Without simulated re-sharing & 0.080 & $-0.016$ [$-0.021$, $-0.010$] & 0.101\\
+One space (SD 1.x) instead of four & 0.108 & $+0.012$ [$+0.008$, $+0.016$] & 0.089\\
+Without budget map & 0.134 & $+0.038$ [$+0.030$, $+0.046$] & 0.135\\
+Without gradient smoothing & 0.078 & $-0.018$ [$-0.022$, $-0.015$] & 0.086\\\bottomrule\end{tabular}}
+\newcommand{\tabdisp}{\begin{tabular}{@{}lcccccc@{}}\toprule
+Condition & None & JPEG 75 & WebP 75 & Upload & Screenshot & Chain\\\midrule
+Random noise & 0.463 & 0.465 & 0.518 & 0.398 & 0.417 & 0.388\\
+PhotoGuard-style & 0.557 & 0.493 & 0.527 & 0.416 & 0.441 & 0.406\\
+EditShield-style & 0.606 & 0.578 & 0.579 & 0.564 & 0.568 & 0.547\\
+ConsentVision & 0.631 & 0.584 & 0.559 & 0.573 & 0.576 & 0.538\\\bottomrule\end{tabular}}
+\newcommand{\tabspaces}{\begin{tabular}{@{}lcccccccc@{}}\toprule
+ & \multicolumn{4}{c}{No re-sharing} & \multicolumn{4}{c}{Full chain}\\\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Condition & SD 1.x & SDXL & SD3 & FLUX.1 & SD 1.x & SDXL & SD3 & FLUX.1\\\midrule
+Random noise & 0.126 & 0.125 & 0.130 & 0.119 & 0.037 & 0.045 & 0.033 & 0.034\\
+PhotoGuard-style & 0.242 & 0.118 & 0.104 & 0.089 & 0.047 & 0.045 & 0.033 & 0.033\\
+EditShield-style & 0.194 & 0.127 & 0.120 & 0.117 & 0.133 & 0.092 & 0.093 & 0.093\\
+ConsentVision & 0.140 & 0.114 & 0.112 & 0.090 & 0.108 & 0.092 & 0.085 & 0.076\\\bottomrule\end{tabular}}
+\newcommand{\tabident}{\begin{tabular}{@{}lcccc@{}}\toprule
+ & \multicolumn{2}{c}{Face similarity after round trip} & \multicolumn{2}{c}{GAN edit, LPIPS}\\\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Condition & no sharing & full chain & no sharing & full chain\\\midrule
+Unprotected & 0.797 & 0.802 & -- & --\\
+Random noise & 0.763 & 0.790 & 0.006 & 0.012\\
+PhotoGuard-style & 0.723 & 0.785 & 0.016 & 0.021\\
+EditShield-style & 0.712 & 0.740 & 0.033 & 0.037\\
+ConsentVision & 0.726 & 0.742 & 0.026 & 0.030\\\bottomrule\end{tabular}}
+\newcommand{\tabbudget}{\begin{tabular}{@{}llcccc@{}}\toprule
+Condition & $\varepsilon$ & PSNR & Input LPIPS & No sharing & Full chain\\\midrule
+Random noise & 4/255 & 36.1 & 0.029 & 0.046 & 0.019\\
+ & 8/255 & 30.1 & 0.100 & 0.128 & 0.041\\
+ & 16/255 & 24.2 & 0.251 & 0.296 & 0.098\\
+PhotoGuard-style & 4/255 & 37.9 & 0.027 & 0.072 & 0.021\\
+ & 8/255 & 32.6 & 0.078 & 0.141 & 0.043\\
+ & 16/255 & 27.3 & 0.184 & 0.253 & 0.107\\
+EditShield-style & 4/255 & 37.9 & 0.046 & 0.065 & 0.048\\
+ & 8/255 & 32.4 & 0.121 & 0.142 & 0.105\\
+ & 16/255 & 26.8 & 0.270 & 0.294 & 0.219\\
+ConsentVision & 4/255 & 39.5 & 0.020 & 0.038 & 0.032\\
+ & 8/255 & 33.3 & 0.088 & 0.109 & 0.090\\
+ & 16/255 & 27.1 & 0.252 & 0.286 & 0.224\\\bottomrule\end{tabular}}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080px" height="1350px" viewBox="0 0 1080 1350" font-family="Inter, Arial, Helvetica, sans-serif">
+<rect x="0.00" y="0.00" width="1080.00" height="1350.00" rx="0" fill="#F8FAFC"/>
+<text font-size="26" fill="#2563EB" font-weight="700" text-anchor="start"><tspan x="84.00" y="1282.96">ConsentVision</tspan></text>
+<text font-size="26" fill="#475569" font-weight="400" text-anchor="end"><tspan x="996.00" y="1282.96">2 / 6</tspan></text>
+<text font-size="66" fill="#10243E" font-weight="700" text-anchor="start"><tspan x="84.00" y="173.36">The copy that spreads is not</tspan><tspan x="84.00" y="249.26">the file you protected</tspan></text>
+<rect x="84.00" y="311.80" width="912.00" height="170.00" rx="16" fill="#FFFFFF" stroke="#D5DEE9" stroke-width="1.5"/>
+<text font-size="44" fill="#2563EB" font-weight="700" text-anchor="start"><tspan x="120.00" y="384.04">Upload</tspan></text>
+<text font-size="34" fill="#172033" font-weight="400" text-anchor="start"><tspan x="120.00" y="436.44">The photo is made smaller and compressed.</tspan></text>
+<rect x="84.00" y="505.80" width="912.00" height="170.00" rx="16" fill="#FFFFFF" stroke="#D5DEE9" stroke-width="1.5"/>
+<text font-size="44" fill="#2563EB" font-weight="700" text-anchor="start"><tspan x="120.00" y="578.04">Screenshot</tspan></text>
+<text font-size="34" fill="#172033" font-weight="400" text-anchor="start"><tspan x="120.00" y="630.44">Every pixel is sampled again.</tspan></text>
+<rect x="84.00" y="699.80" width="912.00" height="170.00" rx="16" fill="#FFFFFF" stroke="#D5DEE9" stroke-width="1.5"/>
+<text font-size="44" fill="#2563EB" font-weight="700" text-anchor="start"><tspan x="120.00" y="772.04">Re-upload</tspan></text>
+<text font-size="34" fill="#172033" font-weight="400" text-anchor="start"><tspan x="120.00" y="824.44">It is compressed a second time.</tspan></text>
+<text font-size="32" fill="#475569" font-weight="400" text-anchor="start"><tspan x="84.00" y="948.52">In a survey of over 16,000 people in 10 countries, 2.2%</tspan><tspan x="84.00" y="992.68">reported being a victim of non-consensual synthetic</tspan><tspan x="84.00" y="1036.84">intimate imagery (Umbach et al., CHI 2024).</tspan></text>
+</svg>

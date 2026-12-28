@@ -60,7 +60,7 @@ def fig2(img):
     fig, ax = canvas(7.1, 3.75)
     photo(ax, img, .1, 2.05, 1.05)
     ax.text(.625, 1.97, "Photo $x$", ha="center", va="top", fontsize=8.5, color=NAVY, fontweight="bold")
-    box(ax, 1.55, 2.0, 1.25, 1.15, "Add change", "$x+\\delta$, with\n$|\\delta|\\leq\\varepsilon\\,m(x)$", fc="#EFF6FF", ec=BLUE, wrap=30, bfs=8.2)
+    box(ax, 1.55, 2.0, 1.25, 1.15, "Add change", "$x+\\delta$, kept within\nthe budget $\\varepsilon\\,m(x)$", fc="#EFF6FF", ec=BLUE, wrap=60, bfs=7.4)
     box(ax, 3.1, 2.0, 1.55, 1.15, "Simulate sharing", "Random resize and\ndifferentiable JPEG,\nonce or twice", fc="#F0FDFA", ec=TEAL, wrap=30)
     box(ax, 4.95, 2.0, 2.05, 1.15, "Encode in one random space", "", fc="white", ec=NAVY)
     ax.patches[-1].set_facecolor(PALE); ax.texts[-1].set_position((5.975, 2.96)); ax.texts[-1].set_fontsize(8)
@@ -87,10 +87,10 @@ def fig5():
     cols = ["Family", "When it acts", "What it changes", "What it can stop", "What it cannot do"]
     xs = [.05, 1.78, 2.82, 3.95, 5.38]
     rows = [
-        ("Editing immunisation\n(PhotoGuard, EditShield)", "Before sharing", "Pixels, slightly", "Edits by models with a\nsimilar image encoder", "Protect copies already public;\nresist a determined remover"),
-        ("Anti-personalisation\n(Anti-DreamBooth, MetaCloak)", "Before sharing", "Pixels, slightly", "Fine-tuning a model\non your photos", "Stop single-image edits\nby design"),
-        ("Style cloaks\n(Glaze, Mist)", "Before sharing", "Pixels, slightly", "Imitation of an\nartist's style", "Reliable defence, per later\nindependent tests"),
-        ("Recognition cloaks\n(Fawkes, LowKey)", "Before sharing", "Pixels, slightly", "Face matching or\nrecogniser training", "Affect generation\nor editing"),
+        ("Editing immunization\n(PhotoGuard, EditShield)", "Before sharing", "Pixels, slightly", "Edits by models with a\nsimilar image encoder", "Protect copies already public;\nresist a determined remover"),
+        ("Anti-personalization\n(Anti-DreamBooth, MetaCloak)", "Before sharing", "Pixels, slightly", "Fine-tuning a model\non your photos", "Stop single-image edits\nby design"),
+        ("Style cloaks\n(Glaze, Mist)", "Before sharing", "Pixels, slightly", "Imitation of an\nartist's style", "Reliable defense, per later\nindependent tests"),
+        ("Recognition cloaks\n(Fawkes, LowKey)", "Before sharing", "Pixels, slightly", "Face matching or\nrecognizer training", "Affect generation\nor editing"),
         ("Provenance\n(C2PA, watermarks)", "At capture or\ngeneration", "Metadata or a\nhidden mark", "Nothing directly;\nsupports verification", "Prevent an edit; metadata\ncan be stripped"),
     ]
     top = 3.05

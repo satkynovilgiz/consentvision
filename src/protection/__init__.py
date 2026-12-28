@@ -3,8 +3,8 @@ step size are identical and a comparison isolates the objective.
 
     delta <- clip_{|delta| <= eps * m}( delta + alpha * sign( grad J(x + delta) ) )
 
-noise         random sign noise at the same l-inf budget (control; no optimisation)
-photoguard    encoder attack of Salman et al. (2023): pull E(x+d) towards the latent of a grey image
+noise         random sign noise at the same l-inf budget (control; no optimization)
+photoguard    encoder attack of Salman et al. (2023): pull E(x+d) towards the latent of a gray image
 editshield    latent-displacement + EOT objective of Chen et al. (2024): push E(t(x+d)) from E(x)
 consentvision push E_k(T(x+d)) from E_k(x), with the latent space k and the redistribution chain T
               both re-sampled at every step, so the cost per step equals the single-encoder attack

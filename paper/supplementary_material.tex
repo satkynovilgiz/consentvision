@@ -1,0 +1,33 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,graphicx,booktabs,microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true]{hyperref}
+\graphicspath{{../figures/}{figures/}}
+\input{tables}
+\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\thesection}{S\arabic{section}}
+\title{\bfseries Supplementary Material\\ \large ConsentVision: Robust Image Protection Against Non-Consensual Deepfakes in Social Media}
+\author{Ilgiz Satkynov, Independent Computer Vision Researcher $|$ Apart Research Community Member\\ AI Safety \& Digital Privacy}\date{December 2026}
+\hypersetup{pdftitle={ConsentVision: Robust Image Protection Against Non-Consensual Deepfakes in Social Media (supplementary material)},pdfauthor={Ilgiz Satkynov},pdfsubject={This research was conducted independently by Ilgiz Satkynov, a member of the Apart Research community. Community membership does not imply institutional sponsorship or endorsement.},pdfkeywords={computer vision, AI safety, digital privacy, image immunization}}
+\begin{document}\maketitle
+\section{Results by channel and by latent space}
+\begin{table}[h]\centering\small\tabdisp\caption{Relative latent displacement by channel, mean over four spaces, $n=50$.}\end{table}
+\begin{table}[h]\centering\small\tabspaces\caption{Round-trip LPIPS by latent space, $n=50$. The PhotoGuard-style and EditShield-style conditions attack SD~1.x only.}\end{table}
+\begin{table}[h]\centering\small\tabident\caption{Face similarity to the original photo after the autoencoder round trip (mean over four spaces), and disruption of the GAN edit, $n=50$.}\end{table}
+\begin{table}[h]\centering\small\tabbudget\caption{Budget sweep, $n=8$. Values at 8/255 are the same images from the main run.}\end{table}
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{fig14_ablation}\caption{Ablation, $n=14$, means with 95\% bootstrap intervals. Intervals here are for each variant; paired intervals are in the paper.}\end{figure}
+\clearpage
+\section{Choice of configuration in the pilot}
+Four \texttt{ConsentVision} variants were compared on 12 development images. The rule, fixed in the protocol, was to take the variant with the highest primary outcome among those whose input LPIPS did not exceed that of the EditShield-style baseline (0.123).
+\begin{center}\small\begin{tabular}{@{}lccc@{}}\toprule Variant & Input LPIPS & Primary outcome & Eligible\\\midrule
+Budget map & 0.105 & 0.083 & yes\\ Budget map, smoothing (selected) & 0.097 & 0.103 & yes\\ No map & 0.147 & 0.116 & no\\ No map, smoothing & 0.139 & 0.138 & no\\\midrule
+EditShield-style & 0.123 & 0.109 & \\ PhotoGuard-style & 0.070 & 0.039 & \\ Random noise & 0.098 & 0.041 & \\\bottomrule\end{tabular}\end{center}
+\section{Settings}
+All runs: $256\times256$ pixels, 40 steps, $\alpha_i=\tfrac{\varepsilon}{4}(1-0.9i/40)$, uniform random start at half the budget, 8-bit rounding of the output, seed $100003+n$ for image $n$ (seed 1 of the protocol). Budget map: local standard deviation of luma in a $9\times9$ window, divided by 0.06, clipped to 1, averaged over $9\times9$, and mapped to $[0.5,1]$. Hardware: two cores of an Intel Xeon at 2.80~GHz, 7~GB of memory, no GPU. Library versions are in \texttt{environment.yml}.
+\section{Roadmap for video}
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{fig13_video_roadmap}\caption{Conceptual roadmap. No video experiment was run.}\end{figure}
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{fig00_timeline}\caption{Selected work by year.}\end{figure}
+\end{document}

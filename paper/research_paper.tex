@@ -1,0 +1,304 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[letterpaper,margin=0.85in,columnsep=0.3in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{titlesec}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.6ex plus .4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.2ex plus .3ex}{0.5ex}
+\graphicspath{{../figures/}{figures/}}
+\input{tables}
+\newcommand{\cv}{ConsentVision}
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.08}\renewcommand{\dbltopfraction}{0.9}
+\setlength{\emergencystretch}{2em}
+
+\title{\bfseries ConsentVision: Robust Image Protection Against\\ Non-Consensual Deepfakes in Social Media}
+\author{Ilgiz Satkynov\\ \normalsize Independent Computer Vision Researcher $|$ Apart Research Community Member\\ \normalsize AI Safety \& Digital Privacy}
+\date{\normalsize Independent undergraduate research. Preprint, not peer reviewed. December 2026}
+
+\hypersetup{pdftitle={ConsentVision: Robust Image Protection Against Non-Consensual Deepfakes in Social Media},pdfauthor={Ilgiz Satkynov},pdfsubject={This research was conducted independently by Ilgiz Satkynov, a member of the Apart Research community. Community membership does not imply institutional sponsorship or endorsement.},pdfkeywords={computer vision, AI safety, digital privacy, image immunization}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Small, bounded changes to a photo can disrupt AI image editors, which suggests that people could protect their pictures before posting them. Sharing, however, resizes and compresses every image. We measure how much protection is left after an upload, a screenshot and a second upload, across the latent spaces of four generative model families, at an equal pixel budget and with a random-noise control. The experiment uses 50 synthetic adult portraits, distilled autoencoders that run on a CPU, and hypotheses fixed in advance. An attack in the style of PhotoGuard loses its whole advantage over random noise after re-sharing (difference in round-trip LPIPS 0.001, 95\% CI $-0.002$ to $0.003$). \cv{}, a CPU-scale protector that simulates re-sharing during optimization, keeps 79\% of its effect and scores 2.3 times as high as the PhotoGuard-style attack ($0.097$ against $0.043$). It does not beat every baseline: an attack in the style of EditShield protects more ($0.110$), also on models that neither attacked, but changes the photo more visibly (LPIPS $0.117$ against $0.089$). Sampling four latent spaces, a core part of our design, did not help. No method hid the person's identity from a face recognizer, and none noticeably affected a pixel-space GAN edit. We measure the encoding stage of an editor, not finished diffusion edits, so these results show what survives sharing, not that a photo is safe.
+\end{abstract}
+
+\noindent\textbf{Keywords:} image immunization, proactive deepfake defense, latent diffusion, robustness, privacy, responsible AI
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{fig01_motivation}
+\caption{\textbf{The copy that reaches an AI editor is rarely the file that was protected.} Conceptual diagram. The portrait is synthetic.}
+\label{fig:motivation}
+\end{figure*}
+
+\section{Introduction}
+
+A public photo can now be altered by anyone who can write a sentence. The most harmful uses are personal. In a survey of more than 16,000 people in ten countries, 2.2\% reported being a victim of non-consensual synthetic intimate imagery \cite{umbach2024}. Detection and takedown act after the harm. Proactive protection asks whether the photo itself can be made harder to misuse before it is shared.
+
+PhotoGuard showed that a small perturbation can disrupt the image encoder that latent diffusion editors rely on \cite{salman2023photoguard,rombach2022}. Its robustness was soon questioned: JPEG compression alone was reported to restore edits \cite{sandoval2023jpeg}. Social media adds more than one round of compression. A photo is resized and compressed on upload, captured in a screenshot, and uploaded again (Fig.~\ref{fig:motivation}). Someone deciding whether to rely on such a tool needs to know what is left at the end.
+
+Many methods now claim robustness, and Section~\ref{sec:related} shows that none of our method's ingredients is new. We therefore put the weight on measurement. The contributions are:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item A paired evaluation of three protection objectives through six sharing channels and four latent spaces, at equal budget and equal steps, with a random-noise control and with hypotheses committed before the evaluation run.
+\item \cv{}, an open prototype that combines simulated re-sharing, latent-space sampling, a perceptual budget map and gradient smoothing at the cost of a single-encoder attack, on a CPU without any training.
+\item Negative results that affect design choices: sampling several latent spaces did not help, a simpler baseline gave stronger protection at equal budget, and no method concealed identity or noticeably affected a pixel-space GAN edit.
+\end{enumerate}
+
+\section{Motivation}
+
+The people most exposed to image abuse are unlikely to own a GPU or to trust a remote service with the photos they want to protect. A useful tool must run locally, must state what it cannot do, and must survive ordinary sharing. This sets two constraints on the work. Protection is computed on the user's own machine, and it is scored after re-sharing, not on the file as saved. It also sets a limit on the claims: false confidence can lead someone to post a photo they would have kept private.
+
+\section{Related Work}\label{sec:related}
+
+\textbf{Editing immunization.} PhotoGuard introduced an encoder attack towards a gray-image latent and a costlier end-to-end attack \cite{salman2023photoguard}. EditShield maximizes latent displacement under blur, rotation and cropping \cite{chen2024editshield}. Later work attacks the first denoising step \cite{choi2025diffusionguard}, optimizes DCT coefficients \cite{bala2025dctshield}, targets biometric similarity \cite{wang2025facelock,jeong2025faceshield}, or shapes the noise spectrum \cite{kim2025blurguard}. Several studies identify the encoder as the weak point of latent models \cite{xue2024sds,li2024pid}, and report that pixel-space diffusion models resist the same attacks \cite{xue2024pixel}.
+
+\textbf{Neighboring threat models.} Anti-DreamBooth, MetaCloak and SimAC aim to spoil fine-tuning on a person's photos \cite{le2023antidb,liu2024metacloak,wang2024simac}. Glaze and Mist address style imitation \cite{shan2023glaze,liang2023mist}. Fawkes and LowKey act on face recognition \cite{shan2020fawkes,cherepanova2021lowkey}, and unlearnable examples act on training \cite{huang2021unlearnable}. Provenance systems such as C2PA document origin and do not prevent edits \cite{c2pa}. Work on GAN face editing preceded all of these and already explored universal, generated and perceptually shaped noise \cite{ruiz2020,huang2022cmua,aneja2022tafim,wang2022antiforgery}. Figure~\ref{fig:approaches} compares the families.
+
+\textbf{Robustness to sharing.} DF-RAP learns an approximation of social-network compression and optimizes through it \cite{qu2024dfrap}. MetaCloak-JPEG adds a differentiable JPEG layer \cite{fardin2026metacloakjpeg}, SRIM optimizes the worst case over resizing scales \cite{guo2026srim}, and EOLT learns which transformations to sample \cite{yao2025eolt}. Sun et al.\ found that JPEG followed by resizing removes most of the effect of several portrait defenses \cite{sun2026transform}.
+
+\textbf{Transfer and cost.} LEAT combines normalized gradients from several latent encoders \cite{shim2025leat}. Lee et al.\ report that early encoder features transfer across SD~1.4, SD3 and FLUX.1 \cite{lee2026rethinking}. A recent benchmark found poor transfer for defenses built on one model \cite{baek2026benchmark}. FastProtect and DiffVax remove per-image optimization by training beforehand \cite{ahn2025fastprotect,ozden2026diffvax}.
+
+\textbf{Limits.} Independent studies conclude that perturbations do not reliably stop a motivated adversary \cite{honig2025,cao2023impress,zhao2024can,pleimling2026}. We take this as given and study ordinary sharing only.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.93\textwidth]{fig05_approaches}
+\caption{\textbf{Defenses that look alike answer different threats.} Compiled from the papers cited in Section~\ref{sec:related}.}
+\label{fig:approaches}
+\end{figure*}
+
+\section{Research Gap}
+
+Compression-aware optimization, latent ensembles and cheap protection each exist. In the work we reviewed (48 papers, listed in the repository), they are rarely measured together. We found one evaluation of a two-step chain \cite{sun2026transform} and one simulated screenshot for a different mechanism \cite{nasery2026mirage}. We found no study that crosses a repeated sharing chain with several text-to-image latent spaces and carries a matched noise control through every channel. The control matters because any perturbation, protective or not, changes what an encoder produces.
+
+\section{Problem Formulation}
+
+Let $x\in[0,1]^{H\times W\times 3}$ be a photo and $\delta$ a perturbation with $\|\delta\|_\infty\le\varepsilon$. The protected photo $x'=x+\delta$ is rounded to 8 bits, so that all results refer to a file that can be saved. A sharing channel $T$ maps an image to the copy that others receive. A latent editor first computes $E_k(T(x'))$, where $E_k$ is the encoder of model family $k$.
+
+The \emph{defender} knows public encoders and the general form of channels, but not which editor or channel will be used. The \emph{editor} is an ordinary user who works with whatever copy is available. An adversary who removes perturbations on purpose is out of scope, and the literature indicates that we should expect to lose to one.
+
+Protection is scored against the unprotected copy that went through the same channel. With decoder $D_k$ and perceptual distance $d$,
+\begin{equation}
+P_{k,T}(x')=d\big(D_k(E_k(T(x'))),\,D_k(E_k(T(x)))\big).
+\label{eq:score}
+\end{equation}
+Damage done by the channel itself appears on both sides and is not credited to the defense.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.93\textwidth]{fig02_architecture}
+\caption{\textbf{\cv{} optimizes a bounded change through simulated re-sharing.} One latent space and one sharing chain are drawn at each step.}
+\label{fig:arch}
+\end{figure*}
+
+\section{Method}
+
+\cv{} (Fig.~\ref{fig:arch}) combines four known ideas at the per-step cost of a single-encoder attack.
+
+\textbf{Simulated re-sharing.} Each step applies a random differentiable chain $T\sim\mathcal T$. With probability 0.2 it is the identity. Otherwise one or two rounds are applied, each with an optional resize to a factor in $[0.5,1]$ and an optional JPEG at quality 50 to 95. This is expectation over transformation \cite{athalye2018}.
+
+\textbf{Latent-space sampling.} Each step uses one of four encoders in balanced random order. These are the distilled TAESD encoders for SD~1.x, SDXL, SD3 and FLUX.1 \cite{taesd}, each with about 1.2 million parameters.
+
+\textbf{Perceptual budget map.} $m(x)\in[0.5,1]$ grows with local contrast, so smooth skin and sky receive half the budget of textured regions.
+
+\textbf{Gradient smoothing.} The gradient is blurred with a Gaussian $G_\sigma$ ($\sigma=1$ pixel) before its sign is taken. This favors coarse patterns, which survive resizing.
+
+\subsection{Mathematical details}
+
+The objective is the expected normalized displacement of the latent,
+\begin{equation}
+\max_{|\delta|\le\varepsilon m(x)}\;\mathbb{E}_{k,\,T}\left[\frac{\|E_k(T(x+\delta))-E_k(x)\|_2^2}{n_k\operatorname{Var}(E_k(x))}\right],
+\end{equation}
+where $n_k$ is the latent dimension. Dividing by the variance puts the four spaces on one scale. Projected sign-gradient steps \cite{madry2018} solve it:
+\begin{equation}
+\delta_{i+1}=\Pi_{\varepsilon m(x)}\big(\delta_i+\alpha_i\operatorname{sign}(G_\sigma*\nabla_\delta J_i)\big),
+\end{equation}
+with $\alpha_i=\tfrac{\varepsilon}{4}(1-0.9\,i/N)$ and $N=40$ steps. $\Pi$ clips each pixel to its own budget.
+
+JPEG rounding has zero gradient almost everywhere. With $C$ the discrete cosine transform and $Q_q$ the quantization table for quality $q$, we use $\hat y=C^{-1}(Q_q\odot\operatorname{round}(C y\oslash Q_q))$ in the forward pass and treat rounding as the identity in the backward pass. On a test photo at quality 75, this layer matched the real codec to 44~dB PSNR.
+
+\section{Experimental Setup}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.93\textwidth]{fig06_workflow}
+\caption{\textbf{Every score compares two copies of the same photo that took the same route.} Evaluation workflow.}
+\label{fig:workflow}
+\end{figure*}
+
+\subsection{Data}
+
+We use synthetic portraits from the Faker project, generated with Stable Diffusion~3 and released under CC0 \cite{fakerportraits}. Their generation prompts state an age. We exclude every prompt age under 25, so that no image can show an apparent minor, and one bare-chested image. The remaining 178 portraits are split by a hash of their identifier into 24 development and 154 evaluation images. The pilot used 12 development images, and the study uses the first 50 evaluation images at $256\times256$ pixels. No photo of a real person is used.
+
+\subsection{Conditions}
+
+All perturbations use $\varepsilon=8/255$, 40 steps and the same step schedule.
+\emph{Random noise} has a random sign at every pixel and no optimization.
+\emph{PhotoGuard-style} pulls the SD~1.x latent towards that of a gray image \cite{salman2023photoguard}.
+\emph{EditShield-style} pushes the SD~1.x latent away from its clean value under blur, rotation or cropping \cite{chen2024editshield}.
+Both baselines are our re-implementations of the published objectives on a distilled encoder. They do not use the authors' code, models or settings, so the results compare objectives and do not rank the original systems.
+
+\subsection{Channels}
+
+Evaluation uses real codecs and resampling filters, not the differentiable approximation: no processing; JPEG quality 75; WebP quality 75; \emph{upload} (0.6$\times$ resize, JPEG 75); \emph{screenshot} (display at 1.37$\times$ with a sub-pixel offset, then JPEG 85); and the \emph{chain} of upload, screenshot and upload. WebP and the screenshot offset are never seen during optimization. These are simulations and do not reproduce a named platform.
+
+\subsection{Metrics}
+
+\emph{Quality} of the protected photo is measured by $\mathrm{PSNR}=-10\log_{10}\mathrm{MSE}$, by SSIM \cite{wang2004ssim}, and by LPIPS, a distance between deep features that follows human judgments more closely than pixel error \cite{zhang2018lpips}. \emph{Protection} is Eq.~\eqref{eq:score} with $d=$ LPIPS (AlexNet). The primary outcome averages it over the four spaces and over the upload and chain channels. Two further measures are \emph{latent displacement}, $\|z'-z\|_2/\|z-\bar z\|_2$ with $\bar z$ the per-channel mean, and \emph{face similarity}, the cosine between SFace embeddings \cite{zhong2021sface}. A pixel-space \emph{GAN edit} (AnimeGANv2 stylization \cite{chen2020animegan,animegan2}) tests a model without a latent encoder of this type.
+
+\subsection{Hypotheses and statistics}
+
+The protocol was committed to version control after the pilot and before any evaluation image was processed. \textbf{H1}: \cv{} exceeds the PhotoGuard-style baseline on the primary outcome. \textbf{H2}: \cv{} and the EditShield-style baseline differ (two-sided). \textbf{H3}: \cv{} is less visible than the EditShield-style baseline. \textbf{H4}: in a space that no method attacked, \cv{} exceeds both baselines. \textbf{H5}: no method moves the GAN edit by more than 0.05 LPIPS.
+
+The image is the unit of analysis. We report paired mean differences with 95\% bootstrap intervals (10,000 resamples), Cohen's $d_z$, and Wilcoxon signed-rank tests with Holm correction over the five tests for H1 to H4. Fifty pairs give 80\% power for $d_z\approx0.40$. An amendment, made for reasons of computing time after four images and before any outcome was inspected, reduced the ablation run to 14 images and the budget run to 8.
+
+\section{Results}
+
+\subsection{Quantitative analysis}
+
+\begin{table*}[t]
+\centering\small\tabmain
+\caption{\textbf{Re-sharing removes the PhotoGuard-style advantage, while two methods keep most of theirs.} Mean over four latent spaces, $n=50$ images. The last column divides the full-chain score by the score without sharing.}
+\label{tab:main}
+\end{table*}
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}\tabtests
+\caption{\textbf{Three of five pre-specified comparisons favor \cv{}.} Paired differences on LPIPS.}
+\label{tab:tests}
+\end{table*}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{fig08_persistence}
+\caption{\textbf{The PhotoGuard-style perturbation falls to the level of random noise after one upload.} Left: latent displacement in all channels. Right: round-trip difference in the channels that were decoded. Means over four spaces with 95\% bootstrap intervals, $n=50$.}
+\label{fig:persist}
+\end{figure*}
+
+\textbf{Persistence.} Before sharing, the PhotoGuard-style attack is the strongest in the space it targets (0.242 in SD~1.x, against 0.194 for EditShield-style and 0.140 for \cv{}). After one upload this advantage is gone (Table~\ref{tab:main}, Fig.~\ref{fig:persist}). On the primary outcome it differs from random noise by 0.001 (95\% CI $-0.002$ to $0.003$; exploratory). \cv{} exceeds it on all 50 images, which supports H1 (Table~\ref{tab:tests}).
+
+\textbf{Against the stronger baseline.} The EditShield-style attack scores higher than \cv{} on the primary outcome and on 32 of 50 images. H2 is confirmed, in the baseline's favor. Most of the gap comes from SD~1.x, the space it attacks directly ($-0.027$). In the other three spaces the gap is $-0.008$ (exploratory).
+
+\textbf{Image quality.} \cv{} has the lowest pixel error and a lower LPIPS than the EditShield-style attack (Table~\ref{tab:quality}, Fig.~\ref{fig:quality}), which supports H3. The PhotoGuard-style change is the least visible by LPIPS. At this budget no method is invisible: faint texture can be seen on smooth areas when the image is enlarged (Fig.~\ref{fig:photos}).
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}\resizebox{\columnwidth}{!}{\tabquality}
+\caption{\textbf{Quality of the protected photo.} Mean $\pm$ SD, $n=50$, before any sharing.}
+\label{tab:quality}
+\end{table}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.95\textwidth]{fig07_quality}
+\caption{\textbf{\cv{} changes pixels least, and its LPIPS is close to that of random noise.} Small points are images, sorted within a condition. Large markers are means with 95\% intervals.}
+\label{fig:quality}
+\end{figure*}
+
+\textbf{Generalization.} In leave-one-out runs, \cv{} never sees the encoder on which it is scored (Fig.~\ref{fig:spaces}). It still doubles the PhotoGuard-style score (0.080 against 0.039). The EditShield-style attack, which only ever sees SD~1.x, transfers better (0.095). H4 required \cv{} to beat both baselines, so \textbf{H4 is refuted}.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.93\textwidth]{fig08b_spaces}
+\caption{\textbf{Protection carries over to latent spaces that were not attacked, and best for the EditShield-style objective.} Full sharing chain, $n=14$, means with 95\% intervals.}
+\label{fig:spaces}
+\end{figure*}
+
+\textbf{Budget.} Protection after sharing grows with visibility for every method (Fig.~\ref{fig:tradeoff}). When each \cv{} curve is interpolated at the visibility of the EditShield-style image, \cv{} is ahead by 0.012 (95\% CI 0.004 to 0.019). This check is exploratory and rests on eight images. The two methods are better described as different points on nearly the same trade-off than as a winner and a loser.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.86\textwidth]{fig09_tradeoff}
+\caption{\textbf{Stronger protection costs visible change.} Budgets of 4, 8 and 16 out of 255, $n=8$.}
+\label{fig:tradeoff}
+\end{figure*}
+
+\textbf{Scope.} No method moved the GAN edit by more than 0.037 LPIPS on average, so H5 is supported: these perturbations do not protect against this kind of model. Face similarity between the original and the image after the chain and the autoencoder falls from 0.80 without protection to 0.74 with \cv{} or the EditShield-style attack. OpenCV's documentation for this recognizer uses 0.363 as its same-person threshold, and 97\% of the \cv{} copies stay above it after the chain, the same share as for unprotected copies.
+
+\textbf{Cost.} The three optimized methods take 12.2 to 13.3 seconds per $256\times256$ photo on two CPU cores (Fig.~\ref{fig:cost}). \cv{} takes about 47 seconds at 512 pixels and 223 seconds at 1024 pixels, with a peak memory of about 1.0, 1.6 and 3.5~GB. This is practical on a laptop for small images and too slow for phones.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.86\textwidth]{fig10_cost}
+\caption{\textbf{Sampling spaces and chains adds little time.} Two cores of a 2.8~GHz server CPU. Ticks are single photos (five at 256 pixels, two at 512, one at 1024).}
+\label{fig:cost}
+\end{figure*}
+
+\subsection{Ablation study}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}\resizebox{\columnwidth}{!}{\tabablation}
+\caption{\textbf{Simulated sharing and smoothing help; sampling four spaces does not.} $n=14$. Intervals are paired. Exploratory.}
+\label{tab:ablation}
+\end{table}
+
+Removing simulated re-sharing or gradient smoothing weakens protection after sharing (Table~\ref{tab:ablation}). Removing the budget map strengthens it and makes the change more visible, as expected from a larger effective budget.
+
+Latent-space sampling behaved differently from what we intended. Attacking only SD~1.x with the same number of steps gave 0.047 more protection in SD~1.x and the same protection in the other three spaces (difference 0.001, 95\% CI $-0.003$ to $0.004$). With 40 steps, each space receives only ten, and transfer from one space already does the work that sampling was meant to do.
+
+\subsection{Qualitative analysis}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.86\textwidth]{fig03_original_vs_protected}
+\caption{\textbf{Original and protected portraits at $\varepsilon=8/255$.} The first three evaluation images, not selected by result. All subjects are synthetic.}
+\label{fig:photos}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.86\textwidth]{fig11_what_models_see}
+\caption{\textbf{Before sharing, the PhotoGuard-style photo fades in the model's view; after sharing, it does not.} Top: SD~1.x autoencoder. Middle: the same after the full chain. Bottom: GAN stylization, a harmless edit that no method disrupts.}
+\label{fig:see}
+\end{figure*}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{fig04_difference}
+\caption{\textbf{The surviving perturbations are coarser.} Pixel changes amplified 16 times.}
+\label{fig:diff}
+\end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{fig12_weak_cases}
+\caption{\textbf{Weakest cases for \cv{}.} The three lowest full-chain scores among the first 12 evaluation images. The protected and unprotected copies look nearly the same to the model.}
+\label{fig:weak}
+\end{figure}
+
+Figure~\ref{fig:see} shows the main finding directly. The gray-target attack washes out the reconstruction, and one sharing chain restores it. The surviving methods leave texture and color shifts instead of a collapse. Figure~\ref{fig:diff} suggests why: the PhotoGuard-style change is fine and follows edges, while the EditShield-style and \cv{} changes are coarser. In the weakest cases (Fig.~\ref{fig:weak}) the protected copy still gives the model a clear likeness.
+
+\section{Discussion}
+
+\textbf{Test protection on the shared copy.} Scored on the file as saved, the PhotoGuard-style attack looks like the best choice in its own space. Scored after one upload, it is no better than noise. This agrees with earlier reports on compression \cite{sandoval2023jpeg,sun2026transform} and adds a matched control: random noise retains the same share of its effect (30\% against 29\%).
+
+\textbf{The transformation matters more than the ensemble.} EditShield-style training uses blur, rotation and cropping, not compression, and still survives compression. Blur and gradient smoothing both suppress fine detail, and our ablation gives smoothing about the same weight as simulated sharing. We read this as evidence for low-frequency perturbations, in line with BlurGuard \cite{kim2025blurguard}. We did not test this explanation in isolation.
+
+\textbf{What we would change.} The ablation points to a simpler design: one encoder, simulated sharing and smoothing, with blur and rotation added to the sampled chain. That variant must be tested on new images. Choosing it now and reporting it on these images would reuse the evaluation set.
+
+\section{Limitations}
+
+\textbf{Encoder stage only.} We do not run diffusion edits. The step from round-trip difference to a spoiled edit is plausible but not shown, and a strong editor may repair the damage. This is the most important gap.
+\textbf{Distilled encoders.} TAESD approximates the original autoencoders. Transfer to the originals is untested. The repository has a GPU notebook for both checks, marked as not executed.
+\textbf{Harmless proxies.} We used reconstruction and stylization in place of abusive edits. Success on harmless tasks does not establish success against abuse.
+\textbf{Data.} The portraits are synthetic, come from one generator and are small. SD3 made the images and is also one of the four spaces tested.
+\textbf{Simulated channels.} Real platforms differ and change over time.
+\textbf{Baselines.} Our re-implementations use fewer steps and a smaller budget than the PhotoGuard paper (200 steps, 16/255).
+\textbf{Fairness.} We saw no clear difference by the gender word in the prompt (0.099 for 24 men, 0.096 for 26 women) and no clear link with image brightness ($\rho=-0.13$, $p=0.36$). The sample is too small and too artificial to support a fairness claim.
+
+\section{Ethical Considerations}
+
+The project uses no photos of real people, generates no intimate content, and includes no tool for impersonation or for removing protection. We report how protection fades because people who rely on it need to know, and because the main weaknesses are already public. The most likely harm is false confidence. The prototype therefore states on its first screen that protection is partial, cannot reach copies already online and can be removed. Protection also shifts work onto people at risk. It cannot replace consent, platform action or law.
+
+\section{Future Work}
+
+The next step is to repeat the study with full diffusion editors and harmless prompts. After that come a pre-registered test of the simplified design on unused portraits, measurements of real platform pipelines, and an ethically reviewed study with consenting participants that covers skin tone and age. Video needs a change that is consistent across frames and survives video codecs; PRIME shows that frame-by-frame methods are costly \cite{li2024prime}. No video experiment was run here.
+
+\section{Conclusion}
+
+Protection that is measured before sharing can vanish after one upload. Under equal budgets, a gray-target encoder attack fell to the level of random noise, while two methods trained with transformations kept about three quarters of their effect. \cv{} runs on a CPU and changes the photo less than the stronger baseline, but it protects less at the same pixel budget, and its latent-space sampling did not earn its place. We suggest that future defenses report results after re-sharing and next to a noise control. For the people these tools are meant to serve, the finding is more modest: a protected photo is somewhat harder to use after it spreads, and it is not safe.
+
+\section*{Transparency}
+
+This is independent research with no institutional sponsor, supervisor or funding. An AI assistant (Claude, Anthropic) was used under the author's direction to search the literature, write code, run the experiments, analyze the data and draft this text. This research was conducted independently by Ilgiz Satkynov, a member of the Apart Research community. Community membership does not imply institutional sponsorship or endorsement. The author is responsible for the content. Code, protocol, raw measurements and a research journal are in the project repository. A second run of two images reproduced all 560 recorded values exactly.
+
+{\small
+\bibliographystyle{abbrvnat}
+\bibliography{references}
+}
+\end{document}

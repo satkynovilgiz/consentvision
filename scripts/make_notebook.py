@@ -7,10 +7,10 @@ md("""# ConsentVision: end-to-end diffusion editing check (GPU)
 
 **Status: NOT EXECUTED.** The published results use distilled autoencoders on a CPU. This notebook runs the two checks that need a GPU and model downloads:
 
-1. **Surrogate validity.** Does a perturbation optimised on the distilled encoders also move the *original* Stable Diffusion VAE latent?
+1. **Surrogate validity.** Does a perturbation optimized on the distilled encoders also move the *original* Stable Diffusion VAE latent?
 2. **Edit disruption.** Does protection change harmless image-to-image edits, before and after simulated re-sharing?
 
-Only synthetic adult portraits and harmless prompts (clothing colour, lighting, artistic style) are used. Use a GPU runtime (Colab: *Runtime > Change runtime type > T4 GPU*). Upload the `ConsentVision` folder first.""")
+Only synthetic adult portraits and harmless prompts (clothing color, lighting, artistic style) are used. Use a GPU runtime (Colab: *Runtime > Change runtime type > T4 GPU*). Upload the `ConsentVision` folder first.""")
 code("""%cd /content/ConsentVision
 !pip -q install diffusers transformers accelerate safetensors lpips scikit-image opencv-contrib-python-headless
 !bash scripts/download_assets.sh""")

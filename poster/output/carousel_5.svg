@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080px" height="1350px" viewBox="0 0 1080 1350" font-family="Inter, Arial, Helvetica, sans-serif">
+<rect x="0.00" y="0.00" width="1080.00" height="1350.00" rx="0" fill="#F8FAFC"/>
+<text font-size="26" fill="#2563EB" font-weight="700" text-anchor="start"><tspan x="84.00" y="1282.96">ConsentVision</tspan></text>
+<text font-size="26" fill="#475569" font-weight="400" text-anchor="end"><tspan x="996.00" y="1282.96">5 / 6</tspan></text>
+<text font-size="66" fill="#10243E" font-weight="700" text-anchor="start"><tspan x="84.00" y="173.36">What did not work</tspan></text>
+<text font-size="42" fill="#C2660A" font-weight="700" text-anchor="start"><tspan x="84.00" y="270.22">A simpler method was stronger</tspan></text>
+<text font-size="34" fill="#172033" font-weight="400" text-anchor="start"><tspan x="84.00" y="321.98">EditShield-style training scored 0.110 against 0.097, with</tspan><tspan x="84.00" y="368.90">a more visible change.</tspan></text>
+<text font-size="42" fill="#C2660A" font-weight="700" text-anchor="start"><tspan x="84.00" y="463.50">Four models were no better than one</tspan></text>
+<text font-size="34" fill="#172033" font-weight="400" text-anchor="start"><tspan x="84.00" y="515.26">Splitting the effort across model families did not help.</tspan></text>
+<text font-size="42" fill="#C2660A" font-weight="700" text-anchor="start"><tspan x="84.00" y="609.86">Faces stay recognizable</tspan></text>
+<text font-size="34" fill="#172033" font-weight="400" text-anchor="start"><tspan x="84.00" y="661.62">No method hid who is in the photo from a face</tspan><tspan x="84.00" y="708.54">recognizer.</tspan></text>
+<text font-size="42" fill="#C2660A" font-weight="700" text-anchor="start"><tspan x="84.00" y="803.14">Some AI edits ignore it</tspan></text>
+<text font-size="34" fill="#172033" font-weight="400" text-anchor="start"><tspan x="84.00" y="854.90">A GAN style filter worked almost as usual.</tspan></text>
+</svg>

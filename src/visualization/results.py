@@ -93,7 +93,7 @@ def fig_spaces(d, ab):
 
 def fig9(d, bu):
     ids = bu.image.unique(); m8 = d[d.image.isin(ids)]
-    fig, axs = plt.subplots(1, 2, figsize=(7.1, 2.9), layout="constrained", sharey=True)
+    fig, axs = plt.subplots(1, 2, figsize=(7.1, 2.6), layout="constrained", sharey=True)
     for ax, ch, t in zip(axs, ("none", "chain2"), ("Before re-sharing", "After upload, screenshot, re-upload")):
         for c in ORDER:
             pts = []
@@ -104,7 +104,7 @@ def fig9(d, bu):
             lab, col, mk = COND[c]; p = np.array(pts)
             ax.plot(p[:, 0], p[:, 1], marker=mk, color=col, ms=6, mec="white", mew=.7, lw=1.4 if c != "consentvision" else 2, label=lab)
             if c == "consentvision":
-                for x, y, e in pts: ax.annotate(f"{int(e)}/255", (x, y), (-4, 6), textcoords="offset points", fontsize=7, color=col, ha="right")
+                for x, y, e in pts: ax.annotate(f"{int(e)}/255", (x, y), (-4, 6) if e > 4 else (7, -9), textcoords="offset points", fontsize=7, color=col, ha="right" if e > 4 else "left")
         ax.set_title(t); ax.set_xlabel("Visible change to the photo (LPIPS)"); ax.grid(); ax.set_xlim(0); ax.set_ylim(0)
     axs[0].set_ylabel("Round-trip difference (LPIPS)")
     fig.legend(*axs[0].get_legend_handles_labels(), loc="outside lower center", ncols=4)
@@ -158,7 +158,7 @@ def qualitative(ids, enc, dec, sty):
         fig.subplots_adjust(left=.95 / w, right=1, top=1 - .3 / fig.get_figheight(), bottom=(.2 if foot else 0) / fig.get_figheight(), wspace=.03, hspace=.03)
         for a in range(r):
             for b in range(c):
-                axs[a, b].imshow(to_pil(rows[a][b]).resize((512, 512), Image.NEAREST if name == "fig04_difference" else Image.BICUBIC)); axs[a, b].set_xticks([]); axs[a, b].set_yticks([])
+                axs[a, b].imshow(to_pil(rows[a][b]).resize((400, 400), Image.NEAREST if name == "fig04_difference" else Image.BICUBIC)); axs[a, b].set_xticks([]); axs[a, b].set_yticks([])
                 for sp in axs[a, b].spines.values(): sp.set_visible(False)
                 if a == 0: axs[a, b].set_title(cols[b], fontsize=8, loc="center", pad=4)
             axs[a, 0].set_ylabel(rl[a], rotation=0, ha="right", va="center", fontsize=8, labelpad=5)
@@ -175,7 +175,7 @@ def qualitative(ids, enc, dec, sty):
     ch = lambda y: apply_channel(y, "chain2")
     grid([[rt(org(i))] + [rt(img(i, c)) for c in ORDER], [rt(ch(org(i)))] + [rt(ch(img(i, c))) for c in ORDER],
           [sty(org(i))] + [sty(img(i, c)) for c in ORDER]], ["Unprotected"] + cols[1:],
-         ["SD 1.x\nround trip", "Round trip\nafter\nre-sharing", "GAN\nstylisation"], "fig11_what_models_see", 7.1)
+         ["SD 1.x\nround trip", "Round trip\nafter\nre-sharing", "GAN\nstylization"], "fig11_what_models_see", 7.1)
     return grid, org, img, rt, ch
 
 

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "ConsentVision: Robust Image Protection Against Non-Consensual Deepfakes in Social Media"
+type: software
+authors:
+  - family-names: Satkynov
+    given-names: Ilgiz
+    affiliation: "Independent Computer Vision Researcher | Apart Research Community Member"
+date-released: 2026-12-27
+repository-code: "https://github.com/satkynovilgiz/consentvision"
+license: MIT

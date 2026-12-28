@@ -55,7 +55,7 @@ with gr.Blocks(title="ConsentVision") as app:
         with gr.Column(scale=1):
             im = gr.Image(type="pil", label="Your photo", sources=["upload", "clipboard"])
             eps = gr.Slider(2, 16, 8, step=1, label="Strength (maximum change per pixel, out of 255)")
-            steps = gr.Slider(10, 100, 40, step=10, label="Optimisation steps (more = slower, stronger)")
+            steps = gr.Slider(10, 100, 40, step=10, label="Optimization steps (more = slower, stronger)")
             side = gr.Slider(256, 1024, 512, step=128, label="Longest side of the output (px)")
             ch = gr.Dropdown([(v, k) for k, v in CHANNEL_LABELS.items()], value="none", label="Simulate sharing first")
             go = gr.Button("Protect photo", variant="primary")
@@ -72,4 +72,5 @@ with gr.Blocks(title="ConsentVision") as app:
     go.click(protect, [im, eps, steps, side, ch], [out, df, q, d, r0, r1, f])
 
 if __name__ == "__main__":
-    app.launch(server_name="127.0.0.1", server_port=int(os.environ.get("PORT", 7860)))
+    app.launch(server_name="127.0.0.1", server_port=int(os.environ.get("PORT", 7860)),
+               theme=gr.themes.Default(primary_hue="blue"))
